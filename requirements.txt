@@ -1,0 +1,7 @@
+Flask
+flask-pymongo
+Werkzeug
+python-dotenv
+bcrypt
+requests
+Flask-Mail

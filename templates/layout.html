@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Maratón App{% endblock %}</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f4f7f9; }
+        .btn-primary { @apply bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-4 rounded-lg shadow-md transition duration-300; }
+        .input-field { @apply w-full p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <header class="bg-white shadow-md">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="{{ url_for('participant.profile') }}" class="text-2xl font-bold text-indigo-600">
+                Maratón App 🏃‍♂️
+            </a>
+            <div>
+                {% if g.user %}
+                    {% if g.user.get('is_admin') %}
+                        <a href="{{ url_for('admin.dashboard') }}" class="text-gray-600 hover:text-indigo-600 mr-4">Admin Dashboard</a>
+                    {% else %}
+                        <a href="{{ url_for('participant.profile') }}" class="text-gray-600 hover:text-indigo-600 mr-4">Mi Perfil</a>
+                    {% endif %}
+                    <a href="{{ url_for('auth.logout') }}" class="btn-primary">Cerrar Sesión</a>
+                {% else %}
+                    <a href="{{ url_for('auth.register') }}" class="text-gray-600 hover:text-indigo-600 mr-4">Registro</a>
+                    <a href="{{ url_for('auth.login') }}" class="btn-primary">Iniciar Sesión</a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 flex-grow">
+        <!-- Manejo de Mensajes Flash -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="mb-6 space-y-3">
+                {% for category, message in messages %}
+                    {% set color = 'bg-green-100 border-green-400 text-green-700' if category == 'success' else 'bg-red-100 border-red-400 text-red-700' if category == 'error' else 'bg-yellow-100 border-yellow-400 text-yellow-700' if category == 'warning' else 'bg-blue-100 border-blue-400 text-blue-700' %}
+                    <div class="{{ color }} border p-4 rounded-lg shadow-sm" role="alert">
+                        <p class="font-semibold">{{ message }}</p>
+                    </div>
+                {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bg-gray-800 text-white p-4 text-center mt-auto">
+        <p>&copy; 2025 Maratón UNAM IIMAS.</p>
+    </footer>
+</body>
+</html>

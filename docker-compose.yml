@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  # 1. Servicio de la Aplicación Web (Flask)
+  web:
+    build: .
+    container_name: marathon_flask_app
+    restart: always
+    ports:
+      - "5000:5000"
+    volumes:
+      # Monta el código local y el directorio de uploads en el contenedor
+      - .:/usr/src/app
+      - uploads:/usr/src/app/uploads
+    environment:
+      # Variables de configuración clave. Se recomienda usar un archivo .env en producción.
+      FLASK_ENV: development
+      FLASK_SECRET_KEY: "tu_clave_secreta_aqui_cambiala_en_prod"
+      MONGO_URI: "mongodb://mongo:27017/marathonDB"
+       # --- CREDENCIALES DE CORREO ACTUALIZADAS ---
+      MAIL_SERVER: "correo.iimas.unam.mx"
+      MAIL_PORT: 465 # Puerto de servidor saliente SSL/IMAP
+      MAIL_USE_SSL: true # Usar SSL para el puerto 465
+      MAIL_USERNAME: "registro-carrera@iimas.unam.mx"
+      MAIL_PASSWORD: "k1LLLKbJ35Um-7PK"
+      MAIL_DEFAULT_SENDER: "registro-carrera@iimas.unam.mx"
+      
+    depends_on:
+      - mongo
+  
+  # 2. Servicio de Base de Datos (MongoDB)
+  mongo:
+    image: mongo:latest
+    container_name: marathon_mongodb
+    restart: always
+    ports:
+      # Puerto solo accesible desde el host, no necesario exponer al exterior
+      - "27017:27017" 
+    volumes:
+      # Persistencia de datos
+      - mongodb_data:/data/db
+
+# 3. Volúmenes para persistencia
+volumes:
+  mongodb_data:
+  uploads:

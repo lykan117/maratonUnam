@@ -1,0 +1,203 @@
+{% extends "layout.html" %}
+
+{% block title %}Registro al Maratón{% endblock %}
+
+{% block content %}
+<div class="flex justify-center items-center py-8">
+    <div class="w-full max-w-2xl bg-white p-1 rounded-xl shadow-2xl">
+        <h1 class="text-3xl font-bold text-gray-800 mb-2 text-center">Registro al Maratón</h1>
+        <p class="text-gray-600 mb-6 text-center">Completa tus datos personales y selecciona la distancia a correr.</p>
+
+        <!-- **Aviso de Errores (Si existe)** -->
+        {% if error %}
+        <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-6 rounded-md" role="alert">
+            <p class="font-bold">Error en el Formulario</p>
+            <p>{{ error }}</p>
+        </div>
+        {% endif %}
+
+         <form method="POST" action="{{ url_for('participant.register_marathon') }}" class="space-y-6">
+            
+            <fieldset class="border border-gray-200 p-4 rounded-lg">
+                <legend class="text-xl font-semibold text-gray-800 px-2">Datos Personales</legend>
+                
+                <!-- Nombres y Apellidos -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="nombre" class="block text-sm font-medium text-gray-700">Nombres</label>
+                        <input type="text" id="nombre" name="nombre" required class="input-field" placeholder="Juan">
+                    </div>
+                    <div>
+                        <label for="apellido" class="block text-sm font-medium text-gray-700">Apellidos</label>
+                        <input type="text" id="apellido" name="apellido" required class="input-field" placeholder="Pérez">
+                    </div>
+                </div>
+
+                <!-- Edad, Peso, Talla -->
+                 <!-- Género y Emergencia -->
+                <div class="grid grid-cols-3 gap-4 mt-4">
+                    <div>
+                        <label for="edad" class="block text-sm font-medium text-gray-700">Edad</label>
+                        <input type="number" id="edad" name="edad" required class="input-field" min="18" max="99" placeholder="25">
+                    </div>
+                    <div>
+                        <label for="genero" class="block text-sm font-medium text-gray-700">Género</label>
+                        <select id="genero" name="genero" required class="input-field">
+                            <option value="">Selecciona</option>
+                            <option value="M">Masculino</option>
+                            <option value="F">Femenino</option>
+                            <option value="O">Otro</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="emergencia" class="block text-sm font-medium text-gray-700">Contacto de Emergencia (Nombre y Teléfono)</label>
+                        <input type="text" id="emergencia" name="emergencia" required class="input-field" placeholder="Ej: Juana Pérez, 555-123-456">
+                        
+                    </div>
+                </div>
+                
+                
+               
+                <!-- NumeroT y NumeroE -->
+                <div class="grid grid-cols-3 gap-4 mt-4">
+                    <div>
+                        <label for="Tregistro" class="block text-sm font-medium text-gray-700">Tipo de registro</label>
+                        <select id="Tregistro" name="Tregistro" required class="input-field">
+                            <option value="">Selecciona</option>
+                            <option value="Academico">Academico</option>
+                            <option value="Estudiante">Estudiante</option>
+                            <option value="Publico en General">Publico en General</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="nombre" class="block text-sm font-medium text-gray-700">Numero de Estudiante (si aplica)</label>
+                        <input type="text" id="numeroE" name="numeroE"  class="input-field" placeholder="008654">
+                    </div>
+                    <div>
+                        <label for="apellido" class="block text-sm font-medium text-gray-700">Numero de Trabajador (si aplica)</label>
+                        <input type="text" id="numeroT" name="numeroT"  class="input-field" placeholder="007416">
+                    </div>
+                </div>
+                <!-- checkbox -->
+                <div class="space-y-3">
+                    <div class="flex items-start">
+                        <input type="checkbox" id="iimas" name="iimas" value="si" required class="form-checkbox h-5 w-5 text-green-600 rounded mt-1">
+                        <label for="acepto_terminos" class="ml-3 text-sm text-gray-700">
+                            Trabajador del STUNMAN-IIMAS
+                        </label>
+                    </div>
+
+                  
+                </div>
+                
+            </fieldset>
+
+            <fieldset class="border border-gray-200 p-4 rounded-lg">
+                <legend class="text-xl font-semibold text-gray-800 px-2">Distancia</legend>
+                
+                <!-- Distancia -->
+                <div>
+                    <span class="block text-sm font-medium text-gray-700 mb-2">Selecciona la distancia a correr:</span>
+                    <div class="space-y-2">
+                        <label class="flex items-center space-x-3">
+                            <input type="radio" name="distancia" value="5k" required class="form-radio h-4 w-4 text-indigo-600">
+                            <span class="text-gray-700">5 kilometros</span>
+                        </label>
+                        <label class="flex items-center space-x-3">
+                            <input type="radio" name="distancia" value="10k" required class="form-radio h-4 w-4 text-indigo-600">
+                            <span class="text-gray-700">10 kilometros </span>
+                        </label>
+                        <label class="flex items-center space-x-3">
+                            <input type="radio" name="distancia" value="21k" required class="form-radio h-4 w-4 text-indigo-600">
+                            <span class="text-gray-700">2.5 Caminata</span>
+                        </label>
+                        
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset class="border border-gray-200 p-4 rounded-lg">
+                <legend class="text-xl font-semibold text-gray-800 px-2">Salud y Seguridad</legend>
+                
+                <!-- Distancia -->
+                <!-- Edad, Peso, Talla -->
+                <div class="grid grid-cols-3 gap-4 mt-4">
+                    <div>
+                        <label for="enfermedadesM" class="block text-sm font-medium text-gray-700">Enfermedades o condiciones médicas relevantes</label>
+                        <input type="text" id="enfermedadesM" name="enfermedadesM" required class="input-field"  placeholder="ninguna">
+                    </div>
+                   
+                    <div>
+                        <label for="alergias" class="block text-sm font-medium text-gray-700">¿Alergia a algún medicamento? (Opcional)</label>
+                        <input type="text" id="alergias" name="alergias"  class="input-field" placeholder="ninguna">
+                    </div>
+                    <div>
+                        <label for="medicacion" class="block text-sm font-medium text-gray-700">Medicamentos actuales (Opcional)</label>
+                        <input type="text" id="medicacion" name="medicacion"  class="input-field" placeholder="ninguno">
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset class="border border-gray-200 p-4 rounded-lg">
+                <legend class="text-xl font-semibold text-gray-800 px-2">Informacion adicional</legend>
+                
+                <!-- Distancia -->
+                <!-- Informacion adicional-->
+                <div class="grid grid-cols-3 gap-4 mt-4">
+                    <div>
+                        <label for="Tcamiseta" class="block text-sm font-medium text-gray-700">Talla de camiseta</label>
+                        <select id="Tcamiseta" name="Tcamiseta" required class="input-field">
+                            <option value="">Selecciona</option>
+                            <option value="XS">XS</option>
+                            <option value="S">S</option>
+                            <option value="M">M</option>
+                            <option value="L">L</option>
+                            <option value="XL">XL</option>
+                            <option value="XXL">XXL</option>
+                            
+                        </select>
+                    </div>
+                   
+                    <div>
+                        <label for="Cevento" class="block text-sm font-medium text-gray-700">Como te enteraste del evento</label>
+                        <select id="Cevento" name="Cevento" required class="input-field">
+                            <option value="">Selecciona</option>
+                            <option value="Correo">Correo</option>
+                            <option value="Redes">Redes</option>
+                            <option value="Amigos">Amigos</option>
+                            <option value="Otros">Otros</option>
+                            
+                        </select>
+                    </div>
+                    <div>
+                        <label for="medicacion" class="block text-sm font-medium text-gray-700">Comentarios o necesidades especiales:</label>
+                        <textarea type="text" id="necesidades" name="necesidates" required class="input-field" placeholder="ninguno"></textarea>
+                    </div>
+                    
+                </div>
+            </fieldset>
+            <fieldset class="border-2 border-green-500 p-6 rounded-lg bg-green-50 shadow-lg">
+                <h2 class="text-2xl font-bold text-center text-gray-800 mb-4">Confirmación</h2>
+                <div class="space-y-3">
+                    <div class="flex items-start">
+                        <input type="checkbox" id="acepto_terminos" name="acepto_terminos" value="si" required class="form-checkbox h-5 w-5 text-green-600 rounded mt-1">
+                        <label for="acepto_terminos" class="ml-3 text-sm text-gray-700">
+                            Acepto los <a href="#" target="_blank" class="text-blue-600 hover:text-blue-800 font-medium underline">términos y condiciones</a>
+                        </label>
+                    </div>
+
+                    <div class="flex items-start">
+                        <input type="checkbox" id="acepto_privacidad" name="acepto_privacidad" value="si" required class="form-checkbox h-5 w-5 text-green-600 rounded mt-1">
+                        <label for="acepto_privacidad" class="ml-3 text-sm text-gray-700">
+                            Acepto la <a href="https://www.iimas.unam.mx/avisos-de-privacidad/ " onclick="alert('La política de privacidad está TBD. Por favor, revisa más tarde.')" class="text-blue-600 hover:text-blue-800 font-medium underline">política de privacidad</a>
+                        </label>
+                    </div>
+                </div>
+            </fieldset>
+
+            <button type="submit" class="btn-primary w-full">
+                Registrar
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}
